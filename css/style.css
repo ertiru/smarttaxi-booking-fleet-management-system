@@ -1,0 +1,353 @@
+/* ==========================================================================
+   Variablat
+   ========================================================================== */
+:root {
+  --color-bg: #ffffff;
+  --color-link: #94daff;
+  --color-link-hover: #50c2ff;
+  --color-link-hover-bg: rgba(80, 194, 255, 0.08);
+  --color-border: rgba(15, 40, 60, 0.06);
+
+  --font-main: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --navbar-height: 84px;
+  --navbar-padding-x: 48px;
+  --logo-height: 72px;
+  --menu-gap: 40px;
+
+  --transition: 0.3s ease;
+}
+
+/* ==========================================================================
+   Reset bazik
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Header / Navbar
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 2px 16px rgba(15, 40, 60, 0.04);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 var(--navbar-padding-x);
+}
+
+/* --- Logo (majtas) --- */
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-height: var(--navbar-height);
+}
+
+.navbar__logo {
+  height: var(--logo-height);
+  width: auto; /* ruan raportin origjinal 2:1 */
+  transition: opacity var(--transition);
+}
+
+.navbar__brand:hover .navbar__logo {
+  opacity: 0.85;
+}
+
+/* --- Lidhjet (qendër) --- */
+.navbar__nav {
+  display: flex;
+  justify-content: center;
+}
+
+.navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--menu-gap);
+}
+
+.navbar__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-link);
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+/* Vija e hollë që shfaqet në hover */
+.navbar__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-link-hover);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition);
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible,
+.navbar__link.is-active {
+  color: var(--color-link-hover);
+}
+
+.navbar__link:hover::after,
+.navbar__link:focus-visible::after,
+.navbar__link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* --- Veprimet (djathtas) --- */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex: 1 1 0;
+  min-height: var(--navbar-height);
+}
+
+.navbar__profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--color-link);
+  border-radius: 50%;
+  color: var(--color-link);
+  transition: color var(--transition), border-color var(--transition),
+    background-color var(--transition), transform var(--transition);
+}
+
+.navbar__profile:hover,
+.navbar__profile:focus-visible {
+  color: var(--color-link-hover);
+  border-color: var(--color-link-hover);
+  background-color: var(--color-link-hover-bg);
+  transform: translateY(-1px);
+}
+
+.navbar__icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- Butoni hamburger (vetëm mobile) --- */
+.navbar__toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.navbar__toggle:hover,
+.navbar__toggle:focus-visible {
+  background-color: var(--color-link-hover-bg);
+}
+
+.navbar__toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-link);
+  transition: transform var(--transition), opacity var(--transition),
+    background-color var(--transition);
+}
+
+.navbar__toggle:hover .navbar__toggle-bar {
+  background-color: var(--color-link-hover);
+}
+
+/* Animacioni hamburger -> X */
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Fokus i dukshëm për tastierë */
+.navbar a:focus-visible,
+.navbar__toggle:focus-visible {
+  outline: 2px solid var(--color-link-hover);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.navbar__profile:focus-visible {
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+/* Laptop i vogël */
+@media (max-width: 1200px) {
+  :root {
+    --navbar-padding-x: 32px;
+    --menu-gap: 28px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --navbar-height: 76px;
+    --navbar-padding-x: 24px;
+    --logo-height: 62px;
+    --menu-gap: 20px;
+  }
+
+  .navbar__link {
+    font-size: 1rem;
+  }
+}
+
+/* Tablet i vogël & Mobile: menyja kalon në hamburger */
+@media (max-width: 860px) {
+  :root {
+    --navbar-height: 68px;
+    --navbar-padding-x: 20px;
+    --logo-height: 54px;
+  }
+
+  .navbar__toggle {
+    display: flex;
+  }
+
+  /* Menyja zë gjithë gjerësinë poshtë rreshtit kryesor (flex-wrap) */
+  .navbar__nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: stretch;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height 0.4s ease, opacity var(--transition),
+      visibility var(--transition);
+  }
+
+  .navbar__nav.is-open {
+    max-height: 400px;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .navbar__menu {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+    padding: 8px 0 20px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .navbar__link {
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 1.0625rem;
+    transition: color var(--transition), background-color var(--transition),
+      padding-left var(--transition);
+  }
+
+  .navbar__link::after {
+    display: none;
+  }
+
+  .navbar__link:hover,
+  .navbar__link:focus-visible,
+  .navbar__link.is-active {
+    background-color: var(--color-link-hover-bg);
+    padding-left: 22px;
+  }
+}
+
+/* Mobile i vogël */
+@media (max-width: 400px) {
+  :root {
+    --navbar-padding-x: 16px;
+    --logo-height: 48px;
+  }
+
+  .navbar__actions {
+    gap: 6px;
+  }
+
+  .navbar__profile,
+  .navbar__toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Respekto preferencën për më pak lëvizje */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
